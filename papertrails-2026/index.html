@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes" />
+    <title>2026 年度记录 · Papertrails</title>
+    <meta name="description" content="Explore an endless paper world. Wander through handcrafted villages, forests, and winding trails in Papertrails." />
+    <link rel="canonical" href="https://xikhar.github.io/papertrails/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Papertrails" />
+    <meta property="og:title" content="Papertrails" />
+    <meta property="og:description" content="Explore an endless paper world. Wander through handcrafted villages, forests, and winding trails." />
+    <meta property="og:url" content="https://xikhar.github.io/papertrails/" />
+    <meta property="og:image" content="https://xikhar.github.io/papertrails/social-card.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A traveller exploring Papertrails, a colorful pop-up paper world." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Papertrails" />
+    <meta name="twitter:description" content="Explore an endless paper world. Wander through handcrafted villages, forests, and winding trails." />
+    <meta name="twitter:image" content="https://xikhar.github.io/papertrails/social-card.jpg" />
+    <meta name="twitter:image:alt" content="A traveller exploring Papertrails, a colorful pop-up paper world." />
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { cursor: none; margin: 0; height: 100%; overflow: hidden; background: #1c130d; }
+      canvas#atlas { cursor: none; position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+      /* The only on-screen text allowed: a plain fading hint. No panels, no buttons. */
+      #hint {
+        position: fixed; left: 0; right: 0; bottom: 4.5vh; text-align: center;
+        font: 500 13px/1 Georgia, 'Times New Roman', serif; letter-spacing: 0.14em;
+        color: rgba(255, 240, 214, 0.78); text-shadow: 0 1px 6px rgba(20, 10, 0, 0.55);
+        pointer-events: none; user-select: none; opacity: 0; transition: opacity 1.4s ease;
+      }
+      #hint.on { opacity: 1; }
+    </style>
+  <style>body:has(#ritual:not([hidden])) #caption,body:has(#ritual:not([hidden])) #opening{visibility:hidden}.stage[hidden]{display:none}.stage .intro-music{position:absolute;left:3%;bottom:3%;font:max(11px,.74em) Microsoft YaHei,sans-serif;border-bottom:1px solid #fff6;padding:.35em}.won .intro-music{visibility:hidden}.music-start input{width:3.5em;background:#fff0d6;color:#5d321e;border:0;border-radius:.2em;padding:.2em}.music-start{cursor:default}#month-track [aria-current]{box-shadow:0 0 1em rgba(255,212,127,var(--cue-glow,0))}
+.stage{position:fixed;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--w);height:var(--h);background:radial-gradient(#32190845,#280e04aa);font:calc(var(--w)*.02) SimSun,serif;user-select:none;touch-action:none;transition:opacity .32s;perspective:60em;letter-spacing:.055em}
+.stage button{font:inherit;color:inherit;padding:0;border:none;background:none;touch-action:none}
+.stage .center{position:absolute;inset:3% 0 16%;display:grid;place-items:center;animation:appear .55s both}
+@keyframes appear{from{opacity:0;transform:translateY(2em) rotate(-5deg)}}
+.stage .guide{position:absolute;bottom:8%;width:100%;text-align:center;text-shadow:0 1px 5px #320d00;font-weight:bold;font-size:1.09em}
+.stage .skip{position:absolute;right:3%;bottom:3%;font: max(11px,.74em) 'Microsoft YaHei';border-bottom:1px solid #fff6;padding:.35em}
+.stage .paper{position:relative;background:#fff0cd;color:#783f28;box-shadow:0 .6em 1.4em #300d0060,inset 0 0 2em #c78d433d,0 .12em #cfa677;text-align:center;transform:rotate(-3deg)}
+.stage .paper:after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.64' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.38' d='M0 0h160v160H0z'/%3E%3C/svg%3E") 0 0/9em;mix-blend-mode:multiply;pointer-events:none}
+.stage.s-1{background:#33160044}
+.mail{width:23em;height:13.7em;background:linear-gradient(30deg,#ecc593 49%,transparent 50%),linear-gradient(-30deg,#efce9d 49%,#d5a772 50%)!important}
+.mail b{position:absolute;bottom:13%;left:0;width:100%;letter-spacing:.24em}
+.flap{position:absolute;inset:0 0 38%;background:#ffe6b6;clip-path:polygon(0 0,100% 0,100% 8%,50% 100%,0 8%);transform-origin:top;transition:transform .7s}
+.mail .seal{position:absolute;top:53%;left:50%;translate:-50% -50%;background:#ad3721;color:#ffe3ac;border-radius:48% 51% 44% 53%;font-size:2em;width:2em;height:2em;box-shadow:inset 0 0 0 .1em #992619,inset 0 0 0 .15em #de7449,0 .11em .15em #48130570;animation:glow 2s infinite}
+@keyframes glow{50%{filter:brightness(1.28);scale:1.07}}
+.won .flap{transform:rotateX(178deg)}.won .seal,.won .skip,.gone{opacity:0;pointer-events:none}
+.stage .photo{padding:.7em .7em 1.25em;cursor:pointer}.photo span{display:grid;place-items:center;background:radial-gradient(#c88348,#30221b);width:16em;height:14em;margin-bottom:1em}
+.stage canvas{position:static!important;display:block;inset:auto!important;transform:none!important;max-height:100%;max-width:100%;pointer-events:none}
+.photo canvas{height:14em;width:auto;opacity:0}
+.stage em{font-style:normal}
+.page,.ticket,.letter{width:24em;padding:1.6em 2em;outline:.09em solid #ba855a;outline-offset:-.55em}
+.page h3{border-block:1px solid #c89160;padding:.85em 0;font-weight:normal}
+.stage small{font-size:.9em;letter-spacing:.22em}
+.target,.stage .stamp{display:grid;place-items:center;width:5em;height:5em;border:2px dashed #b65e40;border-radius:50%;color:#a45136;margin-left:1em}
+.stage .stamp{position:absolute;top:55%;left:63%;border:double .36em #ae3423;background:#ffe7b9;box-shadow:0 .42em #81361d,0 1em 1em #501f0b55;margin:0;font-weight:bold;transform:rotate(10deg);cursor:grab}
+.won .stamp{box-shadow:none;color:#a92715;animation:press .33s}
+@keyframes press{40%{scale:1.3}80%{scale:.9}}
+.stage .ticket{background:#fcd599;outline:dashed .1em #b34821}
+.prize{position:relative;margin:1em auto;font-size:1.27em;line-height:1.75;color:#9d301b;background:#fff1c9;padding:.5em 0;font-weight:bold}
+.prize canvas{position:absolute!important;inset:0!important;width:100%;height:100%;cursor:crosshair;pointer-events:auto;touch-action:none;transition:opacity .45s}
+.won .prize canvas{opacity:0}
+.tree{position:relative;width:18em}.tree canvas{width:100%;filter:brightness(.48);transition:filter .15s}
+.tree .star{position:absolute;top:6%;left:50%;translate:-50% -50%;font-size:3em;color:#ffe99b;filter:drop-shadow(0 0 .23em #ffb52e);animation:glow 1.5s infinite}
+.tree i{position:absolute;width:.55em;height:.55em;background:#fffbc5;border-radius:50%;box-shadow:0 0 .7em .35em #ffb92e;opacity:0;transition:opacity .2s}
+.keepsakes{display:flex;align-items:center;justify-content:center;gap:.3em;margin:1.1em 0}.keepsakes canvas{width:3.6em;height:auto;filter:drop-shadow(0 .15em .1em #68321244)}
+.letter label{cursor:text;background:none;border:0;display:block;text-align:left;font-size:1em;padding:0}
+.letter input{width:100%;background:transparent;color:#86391f;border:none;border-bottom:1px dashed #9e6d54;font:inherit;padding:.6em 0;user-select:text}
+.letter .send{margin-top:1em;background:#a63b25;color:#ffe9bd;border-radius:2em;padding:.55em 1.2em}
+.won .letter{transform:rotateX(72deg) scale(.65);transition:.85s}
+#save-card[hidden]{display:none}#save-card:not([hidden]){background:#ffda9c;color:#662e1c;border-color:#efc689}#end small{font-size:calc(var(--w)*.022);letter-spacing:.14em;max-width:36em;overflow-wrap:anywhere}
+@media(max-width:650px){.stage .guide{font-size:max(10px,1em)}.stage .skip{font-size:9px;bottom:1%}.stage .seal{min-width:32px;min-height:32px}}
+</style>
+<style>
+:root { --story-font: KaiTi, STKaiti, 'Kaiti SC', FangSong, serif; }
+.title, #caption, .stage {font-family:var(--story-font)}
+#caption {font-weight:400; letter-spacing:.05em; font-size:clamp(13px,calc(var(--w)*.027),36px); bottom:calc((100vh - var(--h))/2 + var(--h)*.08); background:linear-gradient(90deg,#331c13bf,#331c135e 80%,transparent); padding:.35em 2em .4em .7em}
+.stage .guide {font-weight:400}
+#month-track {position:fixed;z-index:3;left:50%;transform:translateX(-50%);top:calc((100vh - var(--h))/2 + var(--h)*.053);width:calc(var(--w)*.84);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));color:#ffedcb;opacity:0;pointer-events:none;text-shadow:0 1px 4px #492311;font:clamp(10px,calc(var(--w)*.017),23px) var(--story-font)}
+#month-track span {position:relative;text-align:center;padding:.56em .05em .28em;border-top:1px solid #ffe3af8a;background:#5c301b8c}
+#month-track span::before {content:'';display:block;position:absolute;left:50%;top:0;width:.28em;height:.28em;border-radius:50%;background:#ffdc9f;transform:translate(-50%,-55%)}
+#month-track [aria-current] {color:#5d2816;background:#ffe9b9;text-shadow:none;border-radius:0 0 .26em .26em}
+#month-track [aria-current]::before {background:#ee9f53;box-shadow:0 0 .35em .16em #ffe5a2}
+#month-track .no-scene {color:#eed5af}
+.stage {background:radial-gradient(#32190835,#280e0488)}
+.stage .center {inset:4% 32% 16% 8%}
+.stage.s-1 .center {inset:3% 0 16%}
+.stage .guide {padding-right:22%;text-shadow:0 1px 5px #320d00,0 1px 12px #320d00}
+.stage.s-1 .guide {padding-right:0}
+@media(max-width:600px) {
+  #caption {font-size:clamp(10px,3.15vw,17px)}
+  #month-track {font-size:clamp(7px,2.1vw,13px);width:92%}
+}
+</style>
+<style>
+.stage .monthly {width:24em;padding:1.1em 1.6em 1.4em;outline:1px solid #a36546;outline-offset:-.42em}
+.monthly h3 {font-weight:400;font-size:1.25em;margin:0 0 .7em}
+.stage .monthly .send {margin-top:.8em;background:#a3442c;color:#fff1d0;border-radius:1.3em;padding:.45em 1.1em}
+.stage .monthly button:focus-visible,.stage .monthly input:focus-visible {outline:2px solid #a84a30;outline-offset:.16em}
+.stage .monthly button[hidden]{display:none}
+.dawn-picture {height:10.5em;position:relative;overflow:hidden;display:grid;place-items:end center;background:linear-gradient(#7a7f96,#eca469)}
+.dawn-picture canvas {height:99%;z-index:1;filter:brightness(calc(.66 + var(--rise,0)*.41))}
+.dawn-picture i {position:absolute;left:67%;bottom:calc(-2em + var(--rise,0)*9.8em);width:3em;aspect-ratio:1;border-radius:50%;background:#ffdab0;box-shadow:0 0 1.8em #ffe0a8}
+.dawn-slider {width:78%;margin:.85em 0 0;accent-color:#a44828}
+.grill {display:flex;align-items:center;justify-content:center;gap:1.7em;padding:.7em 1em;background:repeating-linear-gradient(0deg,#51322a 0 .25em,#714c3d .26em .65em);border:.3em solid #a95e37;border-radius:1.2em}
+.stage .skewer {position:relative;width:1.8em;height:8em;display:grid;align-content:center;gap:.3em;isolation:isolate;transition:transform .35s}
+.skewer:before {content:'';position:absolute;left:46%;width:.18em;height:100%;background:#dbab73;z-index:-1;border-radius:.3em}
+.skewer i {display:block;width:1.7em;height:1.3em;background:#df7654;border-radius:.4em;box-shadow:inset -.1em -.22em #993e2a}
+.skewer i:nth-child(2){background:#9a9c55}
+.skewer.turned {transform:scaleX(-1) rotate(6deg)}
+.skewer.turned i {background:repeating-linear-gradient(27deg,#ad4d2f 0 .4em,#6a3325 .42em .55em)}
+.pottery-rack,.pottery-pieces {display:flex;gap:.65em;justify-content:center;align-items:center}
+.stage .rack {width:8em;border:1px dashed #a25d42;padding:.65em .25em;background:#e6bb8538}
+.pottery-pieces {margin-top:1.2em}
+.stage .pot {background:#e7b57c;border:1px solid #b67b51;width:3.5em;height:3em;box-shadow:inset 0 .21em #f5cea1}
+.stage .pot.bowl {height:2em;border-radius:.23em .23em 2em 2em}
+.stage .pot.chosen {background:#a55037;color:#ffecc7;translate:0 -.3em}
+.stage .pot.stored {visibility:hidden}
+.rainforest {isolation:isolate;position:relative;height:12.5em;overflow:hidden;display:grid;place-items:center;background:#c6b783;border-radius:4em 4em .6em .6em}
+.rainforest canvas {height:100%}
+.stage .leaf {position:absolute;top:8%;width:59%;height:90%;border-radius:78% 17% 68% 26%;background:repeating-linear-gradient(35deg,#ffffff00 0 .75em,#d6dba42b .8em .88em),#557347;color:#fbefc5;transition:transform .7s;box-shadow:inset 0 0 1.4em #293d28c0}
+.stage .leaf.left {left:0;transform:rotate(-12deg)}
+.stage .leaf.right {right:0;transform:rotate(12deg);border-radius:17% 78% 26% 68%;background-color:#65824f}
+.stage .leaf.left.parted {transform:translateX(-105%) rotate(-35deg)}
+.stage .leaf.right.parted {transform:translateX(105%) rotate(35deg)}
+.reply {background:#d6a368;position:relative;min-height:8em;display:grid;place-items:center;border-radius:.2em;overflow:hidden}
+.reply-note {padding:1.4em .8em;color:#80422b;background:#fff7da;line-height:1.65;transform:translateY(120%);transition:transform .6s}
+.reply.unfolded .reply-note {transform:translateY(0)}
+.stage .reply-flap {position:absolute;inset:0;display:grid;place-items:center;border-radius:0;background:linear-gradient(35deg,#c28d535f 49%,#ffe9b500 50%),linear-gradient(-35deg,#e0b578 49%,#fae1ab 50%);font-size:1.1em}
+.stage .open .reply-flap {inset:auto 0 0;min-height:3em;background:#fff0c9}
+.radio {background:#a85e3f;color:#fff0c6;padding:.8em 1em;border-radius:1em;box-shadow:inset 0 0 1em #55271876}
+.radio output {display:block;background:#432b25;border-radius:2em;padding:.45em;margin-bottom:.55em}
+.stage .radio button {border:1px solid #f0cc8b;border-radius:1em;padding:.25em .65em;margin:0 .3em}
+</style><script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/":"./package/examples/jsm/"}}</script>
+<style>
+:root{--w:min(100vw,177.778vh);--h:min(56.25vw,100vh)}
+body{color:#fff0d2;font-family:KaiTi,STKaiti,serif}
+#year-nav,#trail-pin,#ritual{cursor:auto}
+button{cursor:pointer}
+#year-nav{position:fixed;z-index:4;top:clamp(9px,3vh,26px);left:50%;width:min(92vw,860px);transform:translateX(-50%);padding:.55rem .8rem;background:#4a2a1bec;border:1px solid #ffe5a977;border-radius:12px;box-shadow:0 .3rem 1.2rem #31201240;box-sizing:border-box}
+#year-nav[hidden],#trail-pin[hidden]{display:none}
+#trail-months{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-bottom:.5rem;text-align:center;font-size:clamp(10px,2.5vw,16px)}
+#trail-months span{border-top:1px solid #ffebb689;padding:.24rem .05rem;color:#eedcb7}
+#trail-months .visited{background:#a2724d}
+#trail-months [aria-current]{background:#ffe3a8;color:#603a26;border-radius:0 0 .22rem .22rem}
+#trail-controls{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;font-size:clamp(12px,2.6vw,17px)}
+#trail-controls button,#trail-pin{border:1px solid #ffe5a9a8;background:#704328;color:inherit;border-radius:.55rem;padding:.35rem .64rem;font:inherit}
+#trail-controls button:first-of-type,#trail-pin{background:#ffe3a8;color:#642f1e}
+#trail-controls button:focus-visible,#trail-pin:focus-visible{outline:2px solid #fff2ce;outline-offset:3px}
+#trail-pin{position:fixed;z-index:3;transform:translate(-50%,-100%);font-size:15px;box-shadow:0 2px 8px #462514aa;white-space:nowrap}
+#trail-pin:after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:.35rem solid transparent;border-top-color:#ffe3a8}
+#ritual{box-sizing:border-box;z-index:50}
+#ritual *{box-sizing:border-box}
+#ritual .guide{color:#fff0d2}
+#ritual .center{inset:4% 22% 16% 7%}
+#ritual .monthly,#ritual .paper{cursor:auto}
+#ritual input{cursor:text}
+#ritual input[type=range]{cursor:ew-resize}
+#trail-status{position:fixed;z-index:2;bottom:2.4%;left:50%;transform:translateX(-50%);color:#fff0d2;background:#42291ab8;border-radius:.6em;padding:.45em .9em;font:13px 'Microsoft YaHei',sans-serif;white-space:nowrap;pointer-events:none}
+</style><link rel="preload" href="./fonts/files/long-cang-chinese-simplified-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./album.css"></head>
+  <body>
+    <canvas id="atlas" tabindex="0"></canvas>
+    <div id="hint"></div>
+    <div id="hk-title"><span>一 月　/　香 港</span><b aria-label="我们的第一次旅行"><span aria-hidden="true">我</span><span aria-hidden="true">们</span><span aria-hidden="true">的</span><span aria-hidden="true">第</span><span aria-hidden="true">一</span><span aria-hidden="true">次</span><span aria-hidden="true">旅</span><span aria-hidden="true">行</span><svg viewBox="0 0 820 160" preserveAspectRatio="none" aria-hidden="true"><path d="M4 110Q-1 122 51 96L135 58Q42 114 14 117Q0 118 4 110M691 93Q785 74 812 94Q817 100 807 99Q782 81 691 93M300 150 Q430 119 622 146 Q491 130 300 154Z"/></svg></b><i>HONG KONG　✦　2026</i></div>
+<nav id="year-nav" aria-label="年度记录">
+  <div id="trail-months"></div>
+  <div id="trail-controls">
+    <strong id="trail-chapter">正在展开纸世界…</strong>
+    
+    <input id="photo-file" hidden type="file" accept="image/jpeg,image/png,image/webp"><button id="add-photo" title="仅在本次页面中使用，透明 PNG 可保留抠图">放照片</button><button id="review">回望</button><button id="sound-switch" aria-pressed="true">音效开</button><button id="trail-view">切换视角</button><button id="trail-weather" aria-pressed="false">看看纸雨</button>
+  </div>
+</nav>
+<div id="walk-guide" hidden><button id="trail-action">开始这一年　→</button><small>自动沿路走，到站后按提示互动</small></div>
+<div id="trail-status">正在展开纸世界…</div>
+<section id="ritual" hidden aria-label="翻开回忆"></section>
+<div id="end" hidden></div><script type="module" src="./src/main.js"></script>
+  </body>
+</html>
+
+
+
