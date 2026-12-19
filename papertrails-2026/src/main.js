@@ -68,7 +68,10 @@ async function boot() {
   const animals = params.get('animals') === '0' || CONFIG.animals.enabled === false ? null : createAnimals({ scene, renderer, world, wfc, traveller, daynight, assets, seed, quality });
   // Gameplay progress is saved independently for each world seed.
   const game = createGame({ scene, renderer, world, wfc, traveller, follow, controls, lights, post, daynight, music, audio, life, assets, materials, seed, quality });
-  const year = await createYearTrail({ scene, world, traveller, controls, follow, views, daynight, fx });
+  const createJourney = params.has('story')
+    ? (await import('./story.js')).createStory
+    : createYearTrail;
+  const year = await createJourney({ scene, world, traveller, controls, follow, views, daynight, fx });
   const weatherButton = document.querySelector('#trail-weather');
   let rainPreview = false;
   weatherButton.hidden = !life;

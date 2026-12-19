@@ -46,7 +46,7 @@ export function memories(scene,world,daynight,chapters,crops,source){
   }
   const label=surface(520,104),p=label.getContext('2d');
   p.fillStyle='#ffeac2';p.beginPath();p.moveTo(0,0);p.lineTo(520,0);p.lineTo(495,52);p.lineTo(520,104);p.lineTo(0,104);p.lineTo(25,52);p.fill();
-  p.fillStyle='#a33f26';p.textAlign='center';p.font='bold 53px KaiTi,serif';p.fillText((i+1)+'月 · '+chapters[i][0],260,70,431);
+  p.fillStyle='#a33f26';p.textAlign='center';p.font=chapters[i][2]?'58px WarmPen,Ink,KaiTi,serif':'bold 53px KaiTi,serif';p.fillText((chapters[i][2] ? '' : (i+1)+'月 · ')+chapters[i][0],260,70,431);
   layer(hinge,label,1.22,.244,.157,.057,.025);
   const foot=new T.Mesh(new T.CircleGeometry(.57,32),new T.MeshBasicMaterial({color:0x734320,transparent:true,opacity:.24,depthWrite:false}));
   foot.rotation.x=-Math.PI/2;foot.scale.y=.45;root.add(foot);
@@ -75,7 +75,7 @@ export function memories(scene,world,daynight,chapters,crops,source){
    const s=n<i ? (n===0 ? .42 : .61) : distance<.68 ? .78 : 1;
    m.root.scale.lerp(dummyScale.setScalar(s),1-Math.exp(-dt*6));
   }
-  const k=i<2||i>9?0:i<5?1:i<8?2:3;
+  const k=chapters[1][2] && i>=1 ? 1 : i<2||i>9?0:i<5?1:i<8?2:3;
   if(season!==k){
    season=k;
    const colors=[['#fffaf0','#ffebc3'],['#ffb1a0','#fff2cf'],['#ffe681','#e8ed9a'],['#ea712e','#ffbc46']][k];
@@ -114,6 +114,3 @@ export function memories(scene,world,daynight,chapters,crops,source){
  }
  return {place,update,upload,prints,sheet,unfold(i){pieces[i].openedAt=performance.now();pieces[i].open=true},isUp(i){return pieces[i].t===1}};
 }
-
-
-
